@@ -1,0 +1,19 @@
+{
+  "device": "CUDA GPU - NVIDIA GeForce RTX 4050 Laptop GPU (6.0 GB)",
+  "duration_s": 3.0,
+  "audioldm2_steps": 20,
+  "results": {
+    "MusicGen": {
+      "ok": true,
+      "info": "2.94 s @ 32000 Hz, RMS 0.129, generation 8.7 s",
+      "wall_s": 19.4,
+      "peak_vram_gb": 2.33
+    },
+    "CLAP": {
+      "ok": true,
+      "info": "embeddings (1, 512), CLAP scores: musicgen=0.512",
+      "wall_s": 5.5,
+      "peak_vram_gb": 0.61
+    }
+  }
+}

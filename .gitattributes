@@ -1,0 +1,7 @@
+# Normalise text files to LF in the repository; shell scripts must stay LF on every OS.
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.wav binary
+*.png binary
+*.pdf binary

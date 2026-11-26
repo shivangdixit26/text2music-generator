@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Clips made live in the app / smoke test (can be regenerated)
+outputs/
+
+# Model caches (Hugging Face downloads several GB per model)
+.cache/
+huggingface/
+*.safetensors
+*.bin
+*.ckpt
+*.pt
+
+# Reference music for FAD/KL: third-party audio, keep it out of git
+data/reference/*
+!data/reference/README.md
+
+# Audio caches. samples/ holds the curated demo set; it is about 30 MB
+# for 10 prompts x 2 models x 3 seeds. Delete the next line to keep it out of git.
+*.wav
+!samples/**/*.wav
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.tmp
+*.json.tmp

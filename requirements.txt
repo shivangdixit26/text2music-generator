@@ -1,0 +1,45 @@
+# Pinned versions (Python 3.11 recommended; 3.12 also has wheels for everything).
+# See README > "Versions" for why these exact versions.
+#
+#   macOS (Apple Silicon) and Linux:   pip install -r requirements.txt
+#       (PyPI's torch for macOS uses the Apple GPU through MPS; on Linux it is the CUDA build.)
+#   Windows + NVIDIA GPU: install the CUDA build of PyTorch FIRST, then this file:
+#       pip install torch==2.11.0 torchaudio==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+#       pip install -r requirements.txt
+#   Google Colab: the notebook uses requirements-colab.txt (keeps Colab's own PyTorch).
+
+torch==2.11.0
+torchaudio==2.11.0            # MusicGen-Melody's feature extractor uses it
+
+# Models
+transformers==5.24.1          # MusicGen, MusicGen-Melody, CLAP, AST
+diffusers==0.43.0             # AudioLDM 2 (needs the GPT2LMHeadModel fix in src/audioldm2_gen.py)
+accelerate==1.16.0
+huggingface_hub==2.4.0
+tokenizers==0.23.3
+safetensors==0.8.0
+sentencepiece==0.2.3          # T5 / FLAN-T5 tokenizers
+protobuf==7.36.2
+
+# Audio
+librosa==0.11.0
+soundfile==0.14.0
+soxr==1.1.0
+numba==0.68.1
+imageio-ffmpeg==0.8.1         # bundled ffmpeg: fallback decoder for m4a / webm recordings
+
+# Maths, tables, plots
+numpy==2.4.6
+scipy==1.17.1
+pandas==2.2.2                 # 2.2.2 rather than 3.x: see README (Windows Smart App Control)
+matplotlib==3.11.2
+pyarrow==26.0.1               # reads the FMA reference parquet (download_reference.py)
+psutil==7.2.2                 # free-RAM check before loading a model (Macs share RAM with the GPU)
+
+# Demo, notebook, tests
+gradio==6.32.0
+ipywidgets==8.1.9
+ipykernel==7.4.0
+nbformat==5.11.1
+nbconvert==7.17.2
+pytest==9.2.0
