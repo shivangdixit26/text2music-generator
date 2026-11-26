@@ -4,6 +4,10 @@ This guide takes a Mac from "nothing installed" to "presenting the live demo". F
 order. Every step says what you should see when it worked. Commands go in the **Terminal** app
 (Cmd + Space, type "Terminal", Enter). Copy each grey block and press Enter.
 
+> **Using an AI coding agent (e.g. Google Antigravity)?** Paste the prompt in
+> [MAC_AGENT_PROMPT.md](MAC_AGENT_PROMPT.md). It makes the agent follow this guide, run everything and
+> start the demo.
+>
 > **Short version** (if you have done this before):
 > `git clone https://github.com/shivangdixit26/text2music-generator.git && cd text2music-generator && bash setup_mac.sh && bash prepare_mac.sh`
 > then `source .venv/bin/activate && python app.py`.
