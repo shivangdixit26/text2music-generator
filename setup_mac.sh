@@ -28,19 +28,19 @@ if [[ -z "$PY" ]]; then
 fi
 echo "Using $($PY --version) at $(command -v $PY)"
 
-$PY -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+"$PY" -m venv .venv
+VENV_PY=.venv/bin/python     # use the project's own Python directly
+"$VENV_PY" -m pip install --upgrade pip
+"$VENV_PY" -m pip install -r requirements.txt
 
-python - <<'EOF'
+"$VENV_PY" - <<'EOF'
 import torch
 print("torch", torch.__version__, "| MPS available:", torch.backends.mps.is_available())
 EOF
 
 echo
-echo "Setup done. Next steps:"
-echo "  source .venv/bin/activate"
-echo "  python scripts/download_models.py     # ~14 GB, do this at home before the presentation"
-echo "  python scripts/smoke_test.py"
-echo "  python app.py"
+echo "Setup done. Next step (downloads ~14 GB, builds the samples - do it at home):"
+echo "  bash prepare_mac.sh"
+echo "Then, to start the demo:"
+echo "  source .venv/bin/activate && python app.py"
+echo "Full guide: MAC_INSTRUCTIONS.md"

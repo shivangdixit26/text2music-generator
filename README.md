@@ -53,31 +53,25 @@ development laptop (RTX 4050) with only MusicGen ticked.*
 
 ## Quick start on a Mac (presentation machine)
 
+> 📘 **New to the Mac setup? Follow [MAC_INSTRUCTIONS.md](MAC_INSTRUCTIONS.md)**: every step from
+> installing Python to the presentation-day checklist, what you should see after each step, a code map
+> for the viva, and troubleshooting.
+
 Needs an **Apple Silicon Mac (M1 or newer)**, about **20 GB of free disk**, and **Python 3.11**
 (`brew install python@3.11` if `python3.11 --version` fails). PyTorch uses the Apple GPU through **MPS**.
 
-### Once, at home (needs internet; takes a while)
+### Once, at home (needs internet; takes 1-3 hours)
 
 ```bash
-git clone https://github.com/<your-username>/text2music.git
-cd text2music
-bash setup_mac.sh                       # creates .venv and installs the pinned libraries
-source .venv/bin/activate
-
-python scripts/download_models.py       # ~14 GB of model weights, resumable
-python scripts/smoke_test.py            # 3-s run of every model; must end with "Smoke test passed"
+git clone https://github.com/shivangdixit26/text2music-generator.git
+cd text2music-generator
+bash setup_mac.sh        # creates .venv and installs the pinned libraries
+bash prepare_mac.sh      # downloads ~14 GB of models, smoke test, samples, evaluation, figures
 ```
 
-Then build the sample set that the Gallery, the blind test and the Results tab use. Start small: the
-smoke test prints how long a 3-second clip takes on your Mac, so you can estimate the full run.
-
-```bash
-python scripts/generate_samples.py --seeds 0        # 10 prompts x 2 models x 1 seed + 2 hum examples
-python scripts/evaluate.py                          # writes results/metrics.json + metrics.csv
-python scripts/make_figures.py                      # PNGs in results/figures/
-# optional, when time allows: all 3 seeds (resumable - it skips finished clips)
-python scripts/generate_samples.py --seeds 0 1 2 && python scripts/evaluate.py && python scripts/make_figures.py
-```
+`prepare_mac.sh` runs `download_models.py` → `smoke_test.py` → `generate_samples.py --seeds 0` →
+`evaluate.py` → `make_figures.py`, and can be restarted at any time. Options:
+`SKIP_MELODY=1` (8 GB Macs), `SEEDS="0 1 2"` (full sample set), `REFERENCE=1` (enables FAD / KL).
 
 Commit `samples/` and `results/` so they travel with the repository:
 
@@ -88,7 +82,7 @@ git add samples results && git commit -m "Add generated samples and measured res
 ### On presentation day
 
 ```bash
-cd text2music
+cd text2music-generator
 source .venv/bin/activate
 python app.py              # opens http://127.0.0.1:7860
 # python app.py --fast     # if live generation feels slow: 5-s clips, 25 diffusion steps
@@ -126,10 +120,11 @@ then use fast mode: `python app.py --fast` and `python scripts/generate_samples.
 
 ### Google Colab (free T4 GPU) - backup option
 
-Open `notebooks/Text2Music_Colab.ipynb` in Colab, choose *Runtime → Change runtime type → T4 GPU*,
-put your GitHub URL into `REPO_URL` in the first cell (or upload the zip made by
-`python scripts/make_colab_zip.py`), then *Runtime → Run all*. The last cells download
-`text2music_results.zip` (samples + measured results) and start the demo with a public link.
+Open the notebook straight from GitHub:
+[colab.research.google.com/github/shivangdixit26/text2music-generator/blob/main/notebooks/Text2Music_Colab.ipynb](https://colab.research.google.com/github/shivangdixit26/text2music-generator/blob/main/notebooks/Text2Music_Colab.ipynb).
+Choose *Runtime → Change runtime type → T4 GPU*, then *Runtime → Run all*. The first cell clones this
+repository automatically. The last cells download `text2music_results.zip` (samples + measured results)
+and start the demo with a public link.
 
 ---
 
@@ -138,6 +133,7 @@ put your GitHub URL into `REPO_URL` in the first cell (or upload the zip made by
 | Command | What it does |
 |---|---|
 | `bash setup_mac.sh` | Mac only: create `.venv`, install pinned libraries, check MPS |
+| `bash prepare_mac.sh` | Mac only: download models → smoke test → samples → evaluate → figures (`SKIP_MELODY=1`, `SEEDS="0 1 2"`, `REFERENCE=1`) |
 | `python scripts/download_models.py [--skip melody]` | Pre-download all weights (~14 GB) into the Hugging Face cache |
 | `python scripts/smoke_test.py [--only musicgen clap] [--steps 100]` | 3-s generation with every model + CLAP + AST; exit code 1 on failure; clips in `outputs/smoke/` |
 | `pytest` | Unit tests for the metric maths + offline tests of listening test, evaluation summary, charts and app tabs (synthetic data in a temp folder) |
@@ -355,7 +351,8 @@ cuts a 10-s excerpt and writes `data/reference/ATTRIBUTION.csv`. Without referen
 
 ```
 text2music/
-├── README.md  PLAN.md  report.pdf  requirements.txt  requirements-colab.txt  setup_mac.sh  .gitignore
+├── README.md  MAC_INSTRUCTIONS.md  PLAN.md  report.pdf  .gitignore
+├── requirements.txt  requirements-colab.txt  setup_mac.sh  prepare_mac.sh
 ├── config.py                  # every setting from the report in one place (+ FAST_MODE)
 ├── prompts.py                 # the 10 prompts of report 3.2, word for word
 ├── app.py                     # Gradio demo (6 tabs)
